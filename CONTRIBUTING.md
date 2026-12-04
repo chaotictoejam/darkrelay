@@ -30,6 +30,8 @@ npm test
 npm run format:check
 ```
 
+The transcoder's real-encode tests need `ffmpeg` and `ffprobe` on `PATH`. Without them they are skipped, and the test output prints a warning saying so. A green run without that warning means those tests ran.
+
 To check the CDK app without deploying, copy `darkrelay.config.example.json` to `darkrelay.config.json` and run `npm run synth`.
 
 ## Repo layout

@@ -15,6 +15,16 @@ const hasFfmpeg = (() => {
   }
 })();
 
+// Without ffmpeg the encode tests below are skipped. Say so in the report, so a green run
+// is not mistaken for a tested transcoder.
+const FFMPEG_MISSING_NOTE =
+  'ffmpeg not found on PATH: the "runJob with real ffmpeg" encode tests were NOT run. Install ffmpeg to test the transcoder end to end.';
+if (!hasFfmpeg) {
+  it('transcoder encode tests need ffmpeg on PATH', (ctx) => {
+    ctx.skip(FFMPEG_MISSING_NOTE);
+  });
+}
+
 /** A bucket on the local disk. */
 function localIO(root: string) {
   const uploads: { key: string; contentType: string; cacheControl?: string }[] = [];
